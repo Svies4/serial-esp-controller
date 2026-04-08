@@ -3,6 +3,11 @@
 #include <stdio.h>
 #include <signal.h>
 #include "serial_handler.h"
+#include <time.h>
+#include "ubus_provider.h"
+#include "esp.h"
+
+#define BUFF_SIZE 500
 
 static int running = 1;
 void signalHandler(int sig)
@@ -19,31 +24,20 @@ int main(int argc, char **argv)
     signal(SIGTERM, signalHandler);
     signal(SIGABRT, signalHandler);
 
+    struct ubus_context *ctx = NULL;
 
-    struct sp_port **port_list = NULL;
-    struct sp_port **result = NULL;
-    port_list = get_all_ports();
-
-    result = get_esp_ports(port_list);
-
-    int i;
-	for (i = 0; result[i] != NULL; i++) {
-		char *str = sp_get_port_name(result[i]);
-
-		printf("Found port: %s\n", str);
+	uloop_init();
+	ctx = ubus_connect(NULL);
+	if (ctx == NULL) {
+        goto cleanup;
 	}
 
-    
-    sleep(1);
-
-
+    ubus_add_uloop(ctx);
+    ubus_add_object(ctx, &esp_controller);
+    uloop_run();
+    ubus_free(ctx);
+	uloop_done();
 
     cleanup:
-        if(port_list != NULL){
-            sp_free_port_list(port_list);
-        }
-        if(result != NULL){
-            free(result); 
-        }
         return EXIT_SUCCESS;
 }
