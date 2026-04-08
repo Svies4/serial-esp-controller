@@ -19,9 +19,7 @@ struct ESP {
     int sending;
 };
 
-extern struct ESP *esp_list;
-
-int get_esp_ports(struct sp_port **port_list);
+int get_esp_ports(struct sp_port ***port_list, struct ESP **esp_list);
 struct ESP* get_esp_by_name(struct ESP *list, char *name);
 
 #endif

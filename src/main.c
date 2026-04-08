@@ -9,21 +9,8 @@
 
 #define BUFF_SIZE 500
 
-/*static int running = 1;
-void signalHandler(int sig)
-{
-    printf("signal received: %d\n", sig);
-    running = 0;
-}*/
-
 int main(int argc, char **argv)
 {
-    /*signal(SIGINT, signalHandler);
-    signal(SIGQUIT, signalHandler);
-    signal(SIGHUP, signalHandler);
-    signal(SIGTERM, signalHandler);
-    signal(SIGABRT, signalHandler);*/
-
     struct ubus_context *ctx = NULL;
 
 	uloop_init();
