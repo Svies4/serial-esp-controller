@@ -16,7 +16,7 @@ int main(int argc, char **argv)
 	uloop_init();
 	ctx = ubus_connect(NULL);
 	if (ctx == NULL) {
-        goto cleanup;
+        return 1;
 	}
 
     ubus_add_uloop(ctx);

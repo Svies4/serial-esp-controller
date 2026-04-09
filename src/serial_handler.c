@@ -17,24 +17,26 @@ int set_up_port(struct ESP *device)
 {
 	int err = 0;
 
-	check(sp_open(device->port, SP_MODE_READ_WRITE));
+	sp_open(device->port, SP_MODE_READ_WRITE);
 
-	err += check(sp_set_baudrate(device->port, 9600));
-	err += check(sp_set_bits(device->port, 8));
-	err += check(sp_set_parity(device->port, SP_PARITY_NONE));
-	err += check(sp_set_stopbits(device->port, 1));
-	err += check(sp_set_flowcontrol(device->port, SP_FLOWCONTROL_NONE));
+	err += sp_set_baudrate(device->port, 9600);
+	err += sp_set_bits(device->port, 8);
+	err += sp_set_parity(device->port, SP_PARITY_NONE);
+	err += sp_set_stopbits(device->port, 1);
+	err += sp_set_flowcontrol(device->port, SP_FLOWCONTROL_NONE);
 	return err;
 }
 
-int send_data(struct ESP *device, char *str)
+int send_data(struct ESP *device, char *str, int size)
 {
-	int size = strlen(str);
 	int result = 0;
 
-	result = check(sp_blocking_write(device->port, str, size, TIMEOUT));
+	result = sp_blocking_write(device->port, str, size, TIMEOUT);
 
-	return result;
+	if(result > 0){
+		return 0;
+	}
+	return 1;
 }
 
 int receive_data(struct ESP *device, char *str) {
@@ -73,24 +75,4 @@ void free_all(struct ESP *esp_list, struct sp_port **port_list)
         free(esp_list);
         esp_list = NULL;
     }
-}
-
-int check(enum sp_return result)
-{
-	char *error_message;
-
-	switch (result)
-	{
-	case SP_ERR_ARG:
-		return 1;
-	case SP_ERR_FAIL:
-		return 1;
-	case SP_ERR_SUPP:
-		return 1;
-	case SP_ERR_MEM:
-		return 1;
-	case SP_OK:
-	default:
-		return result;
-	}
 }

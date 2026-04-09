@@ -1,4 +1,4 @@
-TARGET_EXEC := prog
+TARGET_EXEC := espserial
 BUILD_DIR   := ./build
 BIN_DIR     := ./bin
 SRC_DIRS    := ./src

@@ -8,7 +8,15 @@
 #include <libubus.h>
 #include "serial_handler.h"
 #include "esp.h"
-#include "ubus_policies.h"
+
+#define UNDEFINED_ERR 1
+#define SERIAL_SETUP_ERR 2
+#define NO_DEVICE_ERR 3
+#define INVALID_ARGUMENTS_ERR 4
+
+static const struct blobmsg_policy port_pin_policy[2];
+
+static const struct blobmsg_policy sensor_policy[4];
 
 extern int esp_devices(struct ubus_context *ctx, struct ubus_object *obj,
 		      struct ubus_request_data *req, const char *method,
@@ -33,6 +41,8 @@ extern struct ubus_object_type esp_controller_type;
 
 extern struct ubus_object esp_controller;
 
-void ubus_err(struct ubus_context *ctx, struct ubus_request_data *req, struct ESP *esp_list, struct sp_port **port_list, char *str);
+void ubus_message(struct ubus_context *ctx, struct ubus_request_data *req, struct ESP *esp_list, struct sp_port **port_list, struct blob_buf *b, int err);
+
+char* err_string(int *err);
 
 #endif

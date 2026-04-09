@@ -12,8 +12,7 @@
 
 int get_all_ports(struct sp_port ***port_list);
 int set_up_port(struct ESP *device);
-int check(enum sp_return result);
-int send_data(struct ESP *device, char *str);
+int send_data(struct ESP *device, char *str, int size);
 int receive_data(struct ESP *device, char *str);
 int serial_setup(struct ESP **esp_list, struct sp_port ***port_list);
 void free_all(struct ESP *esp_list, struct sp_port **port_list);

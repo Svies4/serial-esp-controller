@@ -8,6 +8,8 @@
 #include <cjson/cJSON.h>
 
 #define BUFF_SIZE 500
+#define ESP_VID 0x10C4
+#define ESP_PID 0xEA60
 
 struct ESP {
     struct sp_port *port;
@@ -20,6 +22,6 @@ struct ESP {
 };
 
 int get_esp_ports(struct sp_port ***port_list, struct ESP **esp_list);
-struct ESP* get_esp_by_name(struct ESP *list, char *name);
+struct ESP* get_esp_by_port_name(struct ESP *list, char *name);
 
 #endif
